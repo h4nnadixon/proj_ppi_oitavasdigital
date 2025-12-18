@@ -1,0 +1,128 @@
+<div class="player-details-wrapper" *ngIf="!loading && !error && player && team">
+  <!-- Header -->
+   <br>
+  <header class="player-details-header">
+    <div class="container">
+      <button 
+        (click)="goBack()"
+        class="btn-back-nav">
+        <span class="arrow">←</span>
+        <span>Voltar para {{ team.name }}</span>
+      </button>
+      
+      <div class="header-main">
+        <div class="player-hero-badge">
+          {{ player.number }}
+        </div>
+        <div class="header-text">
+          <h1 class="player-name-title">{{ player.name }}</h1>
+          <p class="player-context">
+            <span class="team-name-inline">{{ team.name }}</span>
+            <span class="separator">•</span>
+            <span class="year-inline">Copa {{ year }}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container py-12">
+    <div class="max-w-6xl space-y-8">
+      
+      <!-- Player Info Card -->
+      <section class="info-card">
+        <h2 class="card-title">
+          <span class="icon">ℹ️</span>
+          Informações do Jogador
+        </h2>
+        
+        <div class="info-grid">
+          <div class="info-item-box">
+            <div class="info-label">Posição</div>
+            <div class="info-value">
+              <span [class]="'pos-badge ' + getPositionColor(player.position)">
+                {{ player.position }}
+              </span>
+            </div>
+          </div>
+          
+          <div class="info-item-box">
+            <div class="info-label">Idade</div>
+            <div class="info-value text-bold">{{ player.age }} anos</div>
+          </div>
+          
+          <div class="info-item-box">
+            <div class="info-label">Clube</div>
+            <div class="info-value text-bold">{{ player.club }}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics Card -->
+      <section class="info-card">
+        <h2 class="card-title">
+          <span class="icon">📈</span>
+          Estatísticas na Copa {{ year }}
+        </h2>
+        
+        <div class="stats-grid-player">
+          <div class="stat-box blue">
+            <div class="stat-num">{{ player.matches }}</div>
+            <div class="stat-desc">Partidas</div>
+          </div>
+          
+          <div class="stat-box green">
+            <div class="stat-num">{{ player.goals }}</div>
+            <div class="stat-desc">Gols</div>
+          </div>
+          
+          <div class="stat-box purple">
+            <div class="stat-num">{{ player.assists }}</div>
+            <div class="stat-desc">Assistências</div>
+          </div>
+          
+          <div class="stat-box yellow">
+            <div class="stat-num">{{ player.yellowCards }}</div>
+            <div class="stat-desc">Cartões Amarelos</div>
+          </div>
+          
+          <div class="stat-box red">
+            <div class="stat-num">{{ player.redCards }}</div>
+            <div class="stat-desc">Cartões Vermelhos</div>
+          </div>
+          
+          <div class="stat-box indigo">
+            <div class="stat-num">{{ player.minutesPlayed }}</div>
+            <div class="stat-desc">Minutos Jogados</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Card -->
+      <section class="info-card">
+        <h2 class="card-title">
+          <span class="icon">📖</span>
+          História na Copa
+        </h2>
+        
+        <div class="history-content">
+          <p>{{ player.history }}</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div *ngIf="loading" class="state-container-hero">
+  <div class="loader-content">
+    <div class="spinner">⚽</div>
+    <p>Carregando detalhes do jogador...</p>
+  </div>
+</div>
+
+<div *ngIf="error" class="state-container-hero error">
+  <p>{{ error }}</p>
+  <button (click)="goBack()" class="btn-back">Voltar</button>
+</div>

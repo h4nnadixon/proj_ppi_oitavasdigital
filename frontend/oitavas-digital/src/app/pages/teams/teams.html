@@ -1,0 +1,94 @@
+<div class="teams-wrapper">
+  <!-- Header -->
+  <br>
+  <header class="teams-header">
+    <div class="container">
+      <button (click)="goBack()" class="btn-back-nav">
+        <span class="arrow">←</span>
+        <span>Voltar</span>
+      </button>
+      
+      <div class="header-main">
+        <div class="header-icon">⚽</div>
+        <h1 class="header-title">Seleções - Copa {{ year }}</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container py-12">
+    <div class="max-w-7xl">
+      
+      <div *ngIf="loading" class="state-container">
+        <p>Carregando seleções...</p>
+      </div>
+
+      <div *ngIf="error" class="state-container error">
+        <p>{{ error }}</p>
+      </div>
+
+      <div *ngIf="!loading && !error && teams.length > 0" class="teams-list">
+        <div 
+          *ngFor="let team of teams; trackBy: trackByTeamId"
+          (click)="open(team.id)"
+          class="team-wide-card">
+          
+          <div class="card-content">
+            <!-- Team Info Section -->
+            <div class="team-info-section">
+              <div class="team-flag-large">
+                <img *ngIf="team.flag" [src]="team.flag" alt="{{ team.name }}">
+                <span *ngIf="!team.flag">⚽</span>
+              </div>
+              <div class="team-text">
+                <h3 class="team-name">{{ team.name }}</h3>
+                <p class="team-group">Grupo {{ team.group }}</p>
+                <div *ngIf="team.medal" class="team-medal">
+                  <span class="medal-icon">
+                    {{ team.medal === 'gold' ? '🥇' : team.medal === 'silver' ? '🥈' : '🥉' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Statistics Section -->
+            <div class="team-stats-section">
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-value blue">{{ team.matches }}</div>
+                  <div class="stat-label">Jogos</div>
+                </div>
+                
+                <div class="stat-item">
+                  <div class="stat-value green">{{ team.wins }}</div>
+                  <div class="stat-label">Vitórias</div>
+                </div>
+                
+                <div class="stat-item">
+                  <div class="stat-value blue">{{ team.goalsFor }}</div>
+                  <div class="stat-label">Gols</div>
+                </div>
+                
+                <div class="stat-item">
+                  <div class="stat-value purple" [style.color]="team.goalDifference >= 0 ? '#10b981' : '#ef4444'">
+                    {{ team.goalDifference >= 0 ? '+' : '' }}{{ team.goalDifference }}
+                  </div>
+                  <div class="stat-label">Saldo</div>
+                </div>
+              </div>
+              
+              <div class="position-footer">
+                <span class="pos-label">Posição Final:</span>
+                <span class="pos-value">{{ team.finalPosition }}º lugar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && !error && teams.length === 0" class="state-container">
+        <p>Nenhuma seleção encontrada para este ano.</p>
+      </div>
+    </div>
+  </main>
+</div>

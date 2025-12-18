@@ -1,0 +1,59 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Brand/Logo -->
+    <div class="navbar-brand" (click)="goHome()">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 2C12 2 8 6 8 12C8 18 12 22 12 22" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 2C12 2 16 6 16 12C16 18 12 22 12 22" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="brand-text">OitavasDigital</span>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <ul class="navbar-menu">
+      <li>
+        <a 
+          [routerLink]="['/']" 
+          [class.active]="isActive('/')"
+          class="nav-link">
+          Início
+        </a>
+      </li>
+      <li>
+        <a 
+          [routerLink]="['/teams/2022']" 
+          [class.active]="isActive('/teams')"
+          class="nav-link">
+          Seleções
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <span class="menu-icon"></span>
+      <span class="menu-icon"></span>
+      <span class="menu-icon"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-menu" [class.open]="isMenuOpen">
+    <a 
+      [routerLink]="['/']" 
+      [class.active]="isActive('/')"
+      (click)="isMenuOpen = false"
+      class="mobile-link">
+      Início
+    </a>
+    <a 
+      [routerLink]="['/teams/2022']" 
+      [class.active]="isActive('/teams')"
+      (click)="isMenuOpen = false"
+      class="mobile-link">
+      Seleções
+    </a>
+  </div>
+</nav>
